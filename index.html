@@ -49,6 +49,8 @@
   .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
   .brand svg{display:block;flex:none}
   .brand .mono{letter-spacing:.24em;font-weight:600}
+  nav .brand{gap:14px}
+  nav .brand .mono{font-size:15px;font-weight:800}
   .nav-links{display:flex;gap:22px;font-size:14px;flex-wrap:wrap}
   .nav-links a{color:var(--muted);text-decoration:none}
   .nav-links a[aria-current="page"]{color:var(--ink)}
@@ -124,7 +126,8 @@
   .foot-in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:44px;flex-wrap:wrap}
   .foot-brand{min-width:230px}
   .foot-brand .brand{margin-bottom:20px}
-  .foot-brand .brand .mono{letter-spacing:.18em}
+  .foot-brand .brand .mono{letter-spacing:.18em;font-size:15px;font-weight:800}
+  .foot-brand .brand{flex-wrap:wrap;gap:16px}
   address{font-style:normal;color:var(--muted);line-height:1.75}
   .foot-contact{margin:16px 0 0}
   .foot-contact a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
@@ -220,8 +223,8 @@
 <nav>
   <div class="nav-in">
     <a class="brand" href="/" aria-label="APOLYTOS LTD home">
-      <svg width="24" height="24" viewBox="0 0 26.4 26.4" aria-hidden="true" style="color:var(--accent)">
-        <g fill="none" stroke="currentColor" stroke-width="0.53"
+      <svg width="36" height="36" viewBox="0 0 26.4 26.4" aria-hidden="true" style="color:var(--accent)">
+        <g fill="none" stroke="currentColor" stroke-width="1"
            stroke-linecap="round" stroke-linejoin="round"
            transform="scale(0.22)">
           <circle cx="60" cy="58" r="52" stroke-width="1.4"/>
@@ -252,7 +255,8 @@
     <p class="lede">
       APOLYTOS LTD is a Scottish technology company. Our web platform and mobile
       application are built in-house; our hardware prototypes across wearables,
-      sensing and augmented reality are designed here too.
+      sensing and augmented reality are designed here too. Our hardware designs
+      are in development and will all go through any required engineering checks.
     </p>
     <div class="chips">
       <span class="chip">Founder-led</span>
@@ -267,8 +271,8 @@
   <div class="foot-in">
     <div class="foot-brand">
       <a class="brand" href="/" aria-label="APOLYTOS LTD home">
-        <svg width="20" height="20" viewBox="0 0 26.4 26.4" aria-hidden="true" style="color:var(--accent)">
-          <g fill="none" stroke="currentColor" stroke-width="0.53"
+        <svg width="200" height="200" viewBox="0 0 26.4 26.4" aria-hidden="true" style="color:var(--accent)">
+          <g fill="none" stroke="currentColor" stroke-width="1"
              stroke-linecap="round" stroke-linejoin="round"
              transform="scale(0.22)">
             <circle cx="60" cy="58" r="52" stroke-width="1.4"/>
