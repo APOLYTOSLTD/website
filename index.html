@@ -5,12 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>APOLYTOS LTD — Software and hardware, designed in-house</title>
 <meta name="description" content="APOLYTOS LTD is a Scottish technology company. Our web platform and mobile application are built in-house; our hardware prototypes across wearables, sensing and augmented reality are designed here too.">
+<script>
+(function(){
+  var h = new Date().getHours();
+  document.documentElement.dataset.mode = (h >= 21 || h < 6) ? 'night' : 'day';
+})();
+</script>
 <style>
   :root{
     --bg:#07080b; --ink:#eef1f6; --ink2:#a9b3c4;
     --muted:#6f7b8d; --line:#1b2230; --accent:#6f7dff;
     --glow:rgba(111,125,255,.20);
-    --cyan:#28e8ff; --amber:#ffb454; --red:#ff5470; --green:#6dffa8; --ice:#8ff6ff;
+    --hud-cyan:#28e8ff; --hud-amber:#ffb454; --hud-red:#ff5470; --hud-green:#6dffa8; --hud-ice:#8ff6ff;
+    --hud-halo:#2bd6f5; --hud-scan:#d6fbff;
+    --hud-wa:#2f74ff; --hud-wb:#3a86ff; --hud-wc:#2a63ff; --hud-wd:#1b3cff; --hud-wl:#7fd0ff;
+    --cyan:var(--hud-cyan); --amber:var(--hud-amber); --red:var(--hud-red); --green:var(--hud-green); --ice:var(--hud-ice);
+  }
+  [data-mode="day"]{
+    --hud-cyan:#28e8ff; --hud-amber:#ffb454; --hud-red:#ff5470; --hud-green:#6dffa8; --hud-ice:#8ff6ff;
+  }
+  [data-mode="night"]{
+    --hud-cyan:#00ff41; --hud-amber:#a4ff5c; --hud-red:#ccff00; --hud-green:#39ff6a; --hud-ice:#b9ffd4;
+    --hud-halo:#00ff41; --hud-scan:#d9ffe6;
+    --hud-wa:#00b32c; --hud-wb:#00d636; --hud-wc:#00a028; --hud-wd:#007a1e; --hud-wl:#7dffa0;
+  }
+  /* gradient stop colours come from the HUD variables */
+  .hc-cyan{stop-color:var(--hud-cyan)} .hc-ice{stop-color:var(--hud-ice)} .hc-halo{stop-color:var(--hud-halo)}
+  .hc-scan{stop-color:var(--hud-scan)} .hc-wa{stop-color:var(--hud-wa)} .hc-wb{stop-color:var(--hud-wb)}
+  .hc-wc{stop-color:var(--hud-wc)} .hc-wd{stop-color:var(--hud-wd)} .hc-wl{stop-color:var(--hud-wl)}
+  @media (prefers-reduced-motion:no-preference){
+    stop{transition:stop-color .6s ease}
+    .hero-iris{transition:opacity 1.2s ease}
   }
   *{box-sizing:border-box}
   html,body{margin:0}
@@ -133,9 +158,9 @@
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
   <defs>
     <radialGradient id="haloG" cx="50%" cy="50%" r="52%">
-      <stop offset="0%" stop-color="#2bd6f5" stop-opacity=".20"/>
-      <stop offset="55%" stop-color="#2bd6f5" stop-opacity=".06"/>
-      <stop offset="100%" stop-color="#2bd6f5" stop-opacity="0"/>
+      <stop class="hc-halo" offset="0%" stop-opacity=".20"/>
+      <stop class="hc-halo" offset="55%" stop-opacity=".06"/>
+      <stop class="hc-halo" offset="100%" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="irisG2" cx="50%" cy="48%" r="50%">
       <stop offset="0%" stop-color="#0b1118"/>
@@ -147,31 +172,31 @@
       <stop offset="100%" stop-color="#0a1015"/>
     </radialGradient>
     <radialGradient id="blueWash" cx="50%" cy="48%" r="50%">
-      <stop offset="18%" stop-color="#2f74ff" stop-opacity=".18"/>
-      <stop offset="44%" stop-color="#3a86ff" stop-opacity=".72"/>
-      <stop offset="72%" stop-color="#2a63ff" stop-opacity=".58"/>
-      <stop offset="92%" stop-color="#1b3cff" stop-opacity=".22"/>
-      <stop offset="100%" stop-color="#1b3cff" stop-opacity="0"/>
+      <stop class="hc-wa" offset="18%" stop-opacity=".18"/>
+      <stop class="hc-wb" offset="44%" stop-opacity=".72"/>
+      <stop class="hc-wc" offset="72%" stop-opacity=".58"/>
+      <stop class="hc-wd" offset="92%" stop-opacity=".22"/>
+      <stop class="hc-wd" offset="100%" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="blueInner" cx="50%" cy="48%" r="50%">
-      <stop offset="0%" stop-color="#7fd0ff" stop-opacity="0"/>
-      <stop offset="55%" stop-color="#7fd0ff" stop-opacity=".22"/>
-      <stop offset="80%" stop-color="#3a86ff" stop-opacity=".30"/>
-      <stop offset="100%" stop-color="#3a86ff" stop-opacity="0"/>
+      <stop class="hc-wl" offset="0%" stop-opacity="0"/>
+      <stop class="hc-wl" offset="55%" stop-opacity=".22"/>
+      <stop class="hc-wb" offset="80%" stop-opacity=".30"/>
+      <stop class="hc-wb" offset="100%" stop-opacity="0"/>
     </radialGradient>
     <filter id="glow2" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="2.4" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#28e8ff" stop-opacity="0"/>
-      <stop offset="70%" stop-color="#28e8ff" stop-opacity=".22"/>
-      <stop offset="100%" stop-color="#8ff6ff" stop-opacity=".55"/>
+      <stop class="hc-cyan" offset="0%" stop-opacity="0"/>
+      <stop class="hc-cyan" offset="70%" stop-opacity=".22"/>
+      <stop class="hc-ice" offset="100%" stop-opacity=".55"/>
     </linearGradient>
     <linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#8ff6ff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#d6fbff" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#8ff6ff" stop-opacity="0"/>
+      <stop class="hc-ice" offset="0%" stop-opacity="0"/>
+      <stop class="hc-scan" offset="50%" stop-opacity=".55"/>
+      <stop class="hc-ice" offset="100%" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="clipD"><circle cx="320" cy="320" r="286"/></clipPath>
     <clipPath id="clipIris"><circle cx="320" cy="320" r="140"/></clipPath>
@@ -290,7 +315,15 @@
 
 <script>
 (function(){
-  var C = { cyan:'#28e8ff', amber:'#ffb454', red:'#ff5470', green:'#6dffa8', ice:'#8ff6ff' };
+  var root = document.documentElement;
+  var C = {};
+  function readColours(){
+    var cs = getComputedStyle(root);
+    ['cyan','amber','red','green','ice'].forEach(function(n){
+      C[n] = cs.getPropertyValue('--hud-' + n).trim();
+    });
+  }
+  readColours();
 
   /* aperture blades: 24 short radial strokes around the pupil, r 64 → 84 */
   var blades = (function(){
