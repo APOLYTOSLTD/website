@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software — APOLYTOS LTD</title>
+<meta name="description" content="APOLYTOS LTD software: our web platform and mobile application, built in-house in Glasgow.">
+<script>
+(function(){
+  var h = new Date().getHours();
+  document.documentElement.dataset.mode = (h >= 21 || h < 6) ? 'night' : 'day';
+})();
+</script>
+<style>
+  :root{
+    --bg:#07080b; --ink:#eef1f6; --ink2:#a9b3c4;
+    --muted:#6f7b8d; --line:#1b2230; --accent:#6f7dff;
+    --glow:rgba(111,125,255,.20);
+    --hud-cyan:#28e8ff; --hud-amber:#ffb454; --hud-red:#ff5470; --hud-green:#6dffa8; --hud-ice:#8ff6ff;
+    --hud-halo:#2bd6f5; --hud-scan:#d6fbff;
+    --hud-wa:#2f74ff; --hud-wb:#3a86ff; --hud-wc:#2a63ff; --hud-wd:#1b3cff; --hud-wl:#7fd0ff;
+    --cyan:var(--hud-cyan); --amber:var(--hud-amber); --red:var(--hud-red); --green:var(--hud-green); --ice:var(--hud-ice);
+  }
+  [data-mode="day"]{
+    --hud-cyan:#28e8ff; --hud-amber:#ffb454; --hud-red:#ff5470; --hud-green:#6dffa8; --hud-ice:#8ff6ff;
+  }
+  [data-mode="night"]{
+    --hud-cyan:#00ff41; --hud-amber:#a4ff5c; --hud-red:#ccff00; --hud-green:#39ff6a; --hud-ice:#b9ffd4;
+    --hud-halo:#00ff41; --hud-scan:#d9ffe6;
+    --hud-wa:#00b32c; --hud-wb:#00d636; --hud-wc:#00a028; --hud-wd:#007a1e; --hud-wl:#7dffa0;
+  }
+  /* gradient stop colours come from the HUD variables */
+  .hc-cyan{stop-color:var(--hud-cyan)} .hc-ice{stop-color:var(--hud-ice)} .hc-halo{stop-color:var(--hud-halo)}
+  .hc-scan{stop-color:var(--hud-scan)} .hc-wa{stop-color:var(--hud-wa)} .hc-wb{stop-color:var(--hud-wb)}
+  .hc-wc{stop-color:var(--hud-wc)} .hc-wd{stop-color:var(--hud-wd)} .hc-wl{stop-color:var(--hud-wl)}
+  @media (prefers-reduced-motion:no-preference){
+    stop{transition:stop-color .6s ease}
+    .hero-iris{transition:opacity 1.2s ease}
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:#05060a;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+
+  /* ---------- nav ---------- */
+  nav{border-bottom:1px solid var(--line);background:rgba(7,8,11,.86);backdrop-filter:blur(10px);}
+  .nav-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:66px;padding:9px 28px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+  .brand svg{display:block;flex:none}
+  .brand .mono{letter-spacing:.24em;font-weight:600}
+  .nav-links{display:flex;gap:22px;font-size:14px;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);text-decoration:none}
+  .nav-links a[aria-current="page"]{color:var(--ink)}
+  .nav-links a:hover{color:var(--ink2)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  /* ---------- hero ---------- */
+  header{position:relative;overflow:hidden;padding:112px 0 96px;background:var(--bg);min-height:520px}
+  header::after{
+    content:"";position:absolute;inset:-30% -10% auto -10%;height:120%;
+    background:radial-gradient(42% 38% at 20% 20%, var(--glow), transparent 70%);
+    pointer-events:none;
+  }
+  .shell{max-width:1080px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+  .eyebrow{color:var(--accent);display:block;margin-bottom:26px}
+  h1{font-size:clamp(38px,7vw,70px);line-height:1.02;letter-spacing:-.032em;font-weight:600;margin:0 0 26px;max-width:15em}
+  h1 span{color:var(--accent)}
+  .lede{font-size:clamp(17px,2vw,20px);color:var(--ink2);max-width:32em;margin:0 0 40px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    border:1px solid var(--line);border-radius:4px;padding:7px 11px;color:var(--muted);
+    background:rgba(238,241,246,.03)}
+
+  /* ---------- the HUD eye ---------- */
+  .hero-iris{
+    position:absolute;top:-8px;right:-44px;z-index:0;pointer-events:none;
+    width:min(42vw,416px);height:auto;
+    transform:rotate(-14deg) perspective(900px) rotateY(-10deg);
+    transform-origin:center;
+    mix-blend-mode:screen;opacity:.88;
+    filter:saturate(1.06) contrast(1.02);
+    mask-image:radial-gradient(closest-side, #000 76%, transparent 100%);
+    -webkit-mask-image:radial-gradient(closest-side, #000 76%, transparent 100%);
+  }
+  .hero-iris svg{display:block;width:100%;height:auto}
+  .hero-iris-spin{
+    display:block;width:100%;
+    transform-origin:50% 50%;
+    animation:iris-turn 65s linear infinite;
+    will-change:transform;
+  }
+  .hero-iris-spin img{display:block;width:100%;height:auto}
+  @keyframes iris-turn{ to{ transform:rotate(360deg); } }
+  @media (prefers-reduced-motion:reduce){ .hero-iris-spin{animation:none} }
+
+  .rot-slow{animation:rot 35s linear infinite}
+  .rot-med{animation:rot 21s linear infinite}
+  .rot-fast{animation:rot 8s linear infinite}
+  .rot-rev{animation:rot 27.5s linear infinite reverse}
+  @keyframes rot{to{transform:rotate(360deg)}}
+  .rot-slow,.rot-med,.rot-fast,.rot-rev,.scan,.pulse{
+    transform-box:view-box;transform-origin:320px 320px;
+  }
+  .scan{animation:scan 5.5s cubic-bezier(.45,0,.55,1) infinite}
+  @keyframes scan{
+    0%{transform:translateY(48px);opacity:0}
+    8%{opacity:1}
+    92%{opacity:1}
+    100%{transform:translateY(580px);opacity:0}
+  }
+  .pulse{animation:pulse 3.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.25}50%{opacity:.85}}
+  .blink{animation:blink 2.2s steps(2,end) infinite}
+  @keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+
+  @media (prefers-reduced-motion:reduce){
+    .rot-slow,.rot-med,.rot-fast,.rot-rev,.scan,.pulse,.blink{animation:none}
+    .scan{transform:translateY(300px);opacity:.5}
+  }
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);background:#05060a;padding:48px 28px 34px;font-size:13px}
+  .foot-in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:44px;flex-wrap:wrap}
+  .foot-brand{min-width:230px}
+  .foot-brand .brand{margin-bottom:20px}
+  .foot-brand .brand .mono{letter-spacing:.18em}
+  address{font-style:normal;color:var(--muted);line-height:1.75}
+  .foot-contact{margin:16px 0 0}
+  .foot-contact a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
+  .foot-contact a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+  .foot-cols{display:flex;gap:64px;flex-wrap:wrap}
+  .foot-col{display:flex;flex-direction:column;gap:11px;min-width:120px}
+  .foot-h{color:var(--muted);margin-bottom:5px;letter-spacing:.22em}
+  .foot-col a{color:var(--ink2);text-decoration:none}
+  .foot-col a:hover{color:var(--ink)}
+  .foot-legal{
+    max-width:1080px;margin:44px auto 0;padding-top:22px;border-top:1px solid var(--line);
+    font-size:11px;letter-spacing:.1em;color:#5d6878;line-height:1.9;
+  }
+  .foot-legal strong{color:var(--muted);font-weight:600}
+
+  @media (max-width:700px){
+    .hero-iris{ width:min(69vw,336px); top:-34px; right:-70px; }
+    header{padding:88px 0 76px;min-height:0}
+    .nav-in{padding:9px 22px}
+    .shell{padding:0 22px}
+    .nav-links a:nth-child(n+4){display:none}
+    footer{padding:40px 22px 30px}
+    .foot-in{gap:32px}
+    .foot-cols{gap:44px}
+  }
+</style>
+</head>
+<body>
+
+<!-- shared SVG defs (referenced by the injected HUD) -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <radialGradient id="haloG" cx="50%" cy="50%" r="52%">
+      <stop class="hc-halo" offset="0%" stop-opacity=".20"/>
+      <stop class="hc-halo" offset="55%" stop-opacity=".06"/>
+      <stop class="hc-halo" offset="100%" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="irisG2" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#0b1118"/>
+      <stop offset="22%" stop-color="#0d141c"/>
+      <stop offset="26%" stop-color="#cfe6ef"/>
+      <stop offset="34%" stop-color="#7f9aa8"/>
+      <stop offset="52%" stop-color="#4a6472"/>
+      <stop offset="76%" stop-color="#22323d"/>
+      <stop offset="100%" stop-color="#0a1015"/>
+    </radialGradient>
+    <radialGradient id="blueWash" cx="50%" cy="48%" r="50%">
+      <stop class="hc-wa" offset="18%" stop-opacity=".18"/>
+      <stop class="hc-wb" offset="44%" stop-opacity=".72"/>
+      <stop class="hc-wc" offset="72%" stop-opacity=".58"/>
+      <stop class="hc-wd" offset="92%" stop-opacity=".22"/>
+      <stop class="hc-wd" offset="100%" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blueInner" cx="50%" cy="48%" r="50%">
+      <stop class="hc-wl" offset="0%" stop-opacity="0"/>
+      <stop class="hc-wl" offset="55%" stop-opacity=".22"/>
+      <stop class="hc-wb" offset="80%" stop-opacity=".30"/>
+      <stop class="hc-wb" offset="100%" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow2" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="1">
+      <stop class="hc-cyan" offset="0%" stop-opacity="0"/>
+      <stop class="hc-cyan" offset="70%" stop-opacity=".22"/>
+      <stop class="hc-ice" offset="100%" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1">
+      <stop class="hc-ice" offset="0%" stop-opacity="0"/>
+      <stop class="hc-scan" offset="50%" stop-opacity=".55"/>
+      <stop class="hc-ice" offset="100%" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clipD"><circle cx="320" cy="320" r="286"/></clipPath>
+    <clipPath id="clipIris"><circle cx="320" cy="320" r="140"/></clipPath>
+  </defs>
+
+  <symbol id="eyeCore" viewBox="0 0 640 640">
+    <circle cx="320" cy="320" r="300" fill="url(#haloG)"/>
+    <circle cx="320" cy="320" r="140" fill="url(#irisG2)"/>
+    <g opacity=".5" stroke="#9fc4d2" stroke-width=".9" fill="none">
+      <circle cx="320" cy="320" r="124"/>
+      <circle cx="320" cy="320" r="108"/>
+      <circle cx="320" cy="320" r="94"/>
+      <circle cx="320" cy="320" r="80"/>
+    </g>
+    <circle cx="320" cy="320" r="56" fill="#05080b"/>
+    <ellipse cx="286" cy="276" rx="22" ry="13" fill="#fff" opacity=".45"
+             transform="rotate(-28 286 276)"/>
+  </symbol>
+</svg>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="/" aria-label="APOLYTOS LTD home">
+      <svg width="24" height="24" viewBox="0 0 26.4 26.4" aria-hidden="true" style="color:var(--accent)">
+        <g fill="none" stroke="currentColor" stroke-width="0.53"
+           stroke-linecap="round" stroke-linejoin="round"
+           transform="scale(0.22)">
+          <circle cx="60" cy="58" r="52" stroke-width="1.4"/>
+          <path d="M42 80 A28 28 0 1 1 78 80"/>
+          <path d="M42 80 H31 M78 80 H89"/>
+          <path d="M60 32.5 L42 80 M60 32.5 L78 80"/>
+        </g>
+      </svg>
+      <span class="mono">Apolytos</span>
+    </a>
+    <div class="nav-links">
+      <a href="/software" aria-current="page">Software</a>
+      <a href="/hardware">Hardware</a>
+      <a href="/partners">Partners</a>
+      <a href="/legal">Legal</a>
+      <a href="/security">Security</a>
+      <a href="/privacy">Privacy</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="hero-iris" aria-hidden="true"><div id="hud-stage"></div></div>
+
+  <div class="shell">
+    <span class="eyebrow mono">Glasgow · Since 2025</span>
+    <h1>A web platform and <span>mobile app</span>, built in-house.</h1>
+    <p class="lede">
+      Placeholder copy: an overview of the APOLYTOS web platform and mobile
+      application, what they do and who they are for.
+    </p>
+    <div class="chips">
+      <span class="chip">Founder-led</span>
+      <span class="chip">Self-funded</span>
+      <span class="chip">Prototype stage</span>
+      <span class="chip">Scotland</span>
+    </div>
+  </div>
+</header>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="/" aria-label="APOLYTOS LTD home">
+        <svg width="20" height="20" viewBox="0 0 26.4 26.4" aria-hidden="true" style="color:var(--accent)">
+          <g fill="none" stroke="currentColor" stroke-width="0.53"
+             stroke-linecap="round" stroke-linejoin="round"
+             transform="scale(0.22)">
+            <circle cx="60" cy="58" r="52" stroke-width="1.4"/>
+            <path d="M42 80 A28 28 0 1 1 78 80"/>
+            <path d="M42 80 H31 M78 80 H89"/>
+            <path d="M60 32.5 L42 80 M60 32.5 L78 80"/>
+          </g>
+        </svg>
+        <span class="mono">Apolytos Ltd</span>
+      </a>
+      <address>
+        Suite 2/3<br>
+        48 West George Street<br>
+        Glasgow<br>
+        G2 1BP<br>
+        Scotland
+      </address>
+      <p class="foot-contact">
+        <a href="tel:+441413541592">(+44) 0141 354 1592</a>
+      </p>
+    </div>
+
+    <div class="foot-cols">
+      <div class="foot-col">
+        <span class="mono foot-h">Company</span>
+        <a href="/software">Software</a>
+        <a href="/hardware">Hardware</a>
+        <a href="/partners">Partners</a>
+      </div>
+      <div class="foot-col">
+        <span class="mono foot-h">Legal</span>
+        <a href="/legal">Legal</a>
+        <a href="/security">Security</a>
+        <a href="/privacy">Privacy</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot-legal mono">
+    © 2026 APOLYTOS LTD · <strong>Registered in Scotland</strong> · Company number <strong>SC864397</strong><br>
+    Registered office: Suite 2/3, 48 West George Street, Glasgow, G2 1BP, Scotland
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var C = {};
+  function readColours(){
+    var cs = getComputedStyle(root);
+    ['cyan','amber','red','green','ice'].forEach(function(n){
+      C[n] = cs.getPropertyValue('--hud-' + n).trim();
+    });
+  }
+  readColours();
+
+  /* aperture blades: 24 short radial strokes around the pupil, r 64 → 84 */
+  var blades = (function(){
+    var s = '';
+    for (var i = 0; i < 24; i++){
+      s += '<line x1="320" y1="236" x2="320" y2="256" opacity="' + (i % 2 ? '.35' : '.7')
+         + '" transform="rotate(' + (i * 15) + ' 320 320)"/>';
+    }
+    return s;
+  })();
+
+  /* fixed HUD detail inside the iris, on every variant */
+  function irisBase(){
+    return ''
+      + '<g clip-path="url(#clipIris)" fill="none" stroke="' + C.cyan + '">'
+      + '  <circle cx="320" cy="320" r="138" stroke-opacity=".55" stroke-width="1.2"/>'
+      + '  <circle cx="320" cy="320" r="130" stroke-opacity=".42" stroke-width="5" pathLength="360" stroke-dasharray=".5 2.9"/>'
+      + '  <circle cx="320" cy="320" r="116" stroke-opacity=".30" stroke-width="1"/>'
+      + '  <circle cx="320" cy="320" r="102" stroke-opacity=".40" stroke-width="3" pathLength="360" stroke-dasharray=".5 5.6"/>'
+      + '  <circle cx="320" cy="320" r="88" stroke-opacity=".22" stroke-width="1"/>'
+      + '</g>'
+      + '<g opacity=".75" stroke="' + C.cyan + '" stroke-opacity=".45" stroke-width="1" fill="none">'
+      + blades + '</g>'
+      + '<circle cx="320" cy="320" r="60" fill="none" stroke="' + C.cyan + '" stroke-opacity=".55" stroke-width="1.6" filter="url(#glow2)"/>';
+  }
+
+  var V = {
+    A: {
+      label: 'Baseline',
+      inner: ''
+        + '<g class="rot-rev" fill="none" filter="url(#glow2)">'
+        + '  <circle cx="320" cy="320" r="116" stroke="' + C.amber + '" stroke-opacity=".72" stroke-width="2.4" pathLength="360" stroke-dasharray="56 304" stroke-linecap="round"/>'
+        + '  <circle cx="320" cy="320" r="88" stroke="' + C.cyan + '" stroke-opacity=".55" stroke-width="1.4" pathLength="360" stroke-dasharray="18 42"/>'
+        + '</g>'
+        + '<g class="rot-slow" fill="none">'
+        + '  <circle cx="320" cy="320" r="102" stroke="' + C.cyan + '" stroke-opacity=".75" stroke-width="2" pathLength="360" stroke-dasharray="90 270" stroke-linecap="round"/>'
+        + '</g>'
+        + '<g fill="' + C.ice + '" fill-opacity=".9">'
+        + '  <circle cx="320" cy="184" r="2.4"/><circle cx="320" cy="456" r="2.4"/>'
+        + '  <circle cx="184" cy="320" r="2.4"/><circle cx="456" cy="320" r="2.4"/>'
+        + '</g>',
+      outer: ''
+        + '<g class="rot-slow" fill="none" filter="url(#glow2)">'
+        + '  <circle cx="320" cy="320" r="262" stroke="' + C.cyan + '" stroke-opacity=".65" stroke-width="2.2" pathLength="360" stroke-dasharray="46 314" stroke-linecap="round"/>'
+        + '  <circle cx="320" cy="320" r="286" stroke="' + C.cyan + '" stroke-opacity=".16" stroke-width="1.2"/>'
+        + '</g>'
+        + '<g fill="' + C.red + '" fill-opacity=".9"><circle cx="320" cy="34" r="3"/><circle cx="320" cy="606" r="3"/><circle cx="34" cy="320" r="3"/><circle cx="606" cy="320" r="3"/></g>'
+    },
+    B: {
+      label: 'Tick ring',
+      inner: ''
+        + '<g class="rot-slow" fill="none">'
+        + '  <circle cx="320" cy="320" r="122" stroke="' + C.cyan + '" stroke-opacity=".38" stroke-width="9" pathLength="360" stroke-dasharray=".5 2.7"/>'
+        + '  <circle cx="320" cy="320" r="104" stroke="' + C.amber + '" stroke-opacity=".55" stroke-width="4" pathLength="360" stroke-dasharray=".4 11.6"/>'
+        + '</g>'
+        + '<g class="rot-rev" fill="none" filter="url(#glow2)">'
+        + '  <circle cx="320" cy="320" r="90" stroke="' + C.cyan + '" stroke-opacity=".6" stroke-width="1.8" pathLength="360" stroke-dasharray="52 308" stroke-linecap="round"/>'
+        + '</g>'
+        + '<circle cx="320" cy="320" r="70" fill="none" stroke="' + C.green + '" stroke-opacity=".45" stroke-width="1.4" pathLength="360" stroke-dasharray="16 344" stroke-linecap="round" class="rot-med"/>'
+        + '<circle class="blink" cx="320" cy="190" r="2.8" fill="' + C.red + '"/>',
+      outer: ''
+        + '<g class="rot-slow" fill="none">'
+        + '  <circle cx="320" cy="320" r="266" stroke="' + C.amber + '" stroke-opacity=".42" stroke-width="4" pathLength="360" stroke-dasharray=".4 14.6"/>'
+        + '</g>'
+        + '<g class="rot-rev" fill="none" filter="url(#glow2)">'
+        + '  <circle cx="320" cy="320" r="284" stroke="' + C.cyan + '" stroke-opacity=".20" stroke-width="1.2"/>'
+        + '  <circle cx="320" cy="320" r="240" stroke="' + C.cyan + '" stroke-opacity=".5" stroke-width="2" pathLength="360" stroke-dasharray="54 306" stroke-linecap="round"/>'
+        + '</g>'
+    },
+    C: {
+      label: 'Reticle',
+      inner: ''
+        + '<g class="rot-med" fill="none" filter="url(#glow2)">'
+        + '  <circle cx="320" cy="320" r="128" stroke="' + C.cyan + '" stroke-opacity=".7" stroke-width="2.6" pathLength="360" stroke-dasharray="26 64" stroke-linecap="round"/>'
+        + '</g>'
+        + '<g class="rot-rev" fill="none" filter="url(#glow2)">'
+        + '  <circle cx="320" cy="320" r="108" stroke="' + C.amber + '" stroke-opacity=".5" stroke-width="1.6" pathLength="360" stroke-dasharray="12 78"/>'
+        + '</g>'
+        + '<g stroke="' + C.cyan + '" stroke-opacity=".55" stroke-width="1.4" filter="url(#glow2)">'
+        + '  <line x1="320" y1="180" x2="320" y2="238"/><line x1="320" y1="402" x2="320" y2="460"/>'
+        + '  <line x1="180" y1="320" x2="238" y2="320"/><line x1="402" y1="320" x2="460" y2="320"/>'
+        + '</g>'
+        + '<g class="pulse" fill="none" stroke="' + C.green + '" stroke-width="1.6"><circle cx="320" cy="320" r="74"/></g>'
+        + '<g fill="' + C.red + '" fill-opacity=".92">'
+        + '  <circle cx="320" cy="186" r="2.8"/><circle cx="320" cy="454" r="2.8"/>'
+        + '  <circle cx="186" cy="320" r="2.8"/><circle cx="454" cy="320" r="2.8"/>'
+        + '</g>'
+        + '<g class="rot-fast"><circle cx="320" cy="320" r="138" fill="none" stroke="' + C.amber + '" stroke-opacity=".55" stroke-width="2.4" pathLength="360" stroke-dasharray="1.6 358" stroke-linecap="round" transform="rotate(-40 320 320)"/></g>',
+      outer: ''
+        + '<g class="rot-med" fill="none" filter="url(#glow2)">'
+        + '  <circle cx="320" cy="320" r="268" stroke="' + C.cyan + '" stroke-opacity=".55" stroke-width="2.6" pathLength="360" stroke-dasharray="32 58" stroke-linecap="round"/>'
+        + '</g>'
+        + '<g class="rot-fast"><circle cx="320" cy="320" r="290" fill="none" stroke="' + C.amber + '" stroke-opacity=".7" stroke-width="3" pathLength="360" stroke-dasharray="2 358" stroke-linecap="round" transform="rotate(-30 320 320)"/></g>'
+    },
+    D: {
+      label: 'Sweep',
+      inner: ''
+        + '<g class="rot-slow" fill="none">'
+        + '  <circle cx="320" cy="320" r="120" stroke="' + C.green + '" stroke-opacity=".38" stroke-width="2"/>'
+        + '  <circle cx="320" cy="320" r="120" stroke="' + C.green + '" stroke-opacity=".65" stroke-width="6" pathLength="360" stroke-dasharray=".4 5.6"/>'
+        + '</g>'
+        + '<g class="rot-rev" fill="none" filter="url(#glow2)">'
+        + '  <circle cx="320" cy="320" r="98" stroke="' + C.cyan + '" stroke-opacity=".55" stroke-width="1.8" pathLength="360" stroke-dasharray="48 312" stroke-linecap="round"/>'
+        + '</g>'
+        + '<circle cx="320" cy="320" r="76" fill="none" stroke="' + C.amber + '" stroke-opacity=".45" stroke-width="1.6" class="pulse"/>',
+      outer: ''
+        + '<g class="rot-fast" filter="url(#glow2)">'
+        + '  <circle cx="320" cy="320" r="252" fill="none" stroke="url(#sweepG)" stroke-width="30" pathLength="360" stroke-dasharray="72 288"/>'
+        + '</g>'
+        + '<g class="rot-rev" fill="none" filter="url(#glow2)">'
+        + '  <circle cx="320" cy="320" r="284" stroke="' + C.cyan + '" stroke-opacity=".18" stroke-width="1.2"/>'
+        + '  <circle cx="320" cy="320" r="224" stroke="' + C.cyan + '" stroke-opacity=".5" stroke-width="2" pathLength="360" stroke-dasharray="58 302" stroke-linecap="round"/>'
+        + '</g>'
+        + '<g clip-path="url(#clipD)"><g class="scan"><rect x="20" y="0" width="600" height="4" fill="url(#scanG)"/></g></g>'
+        + '<circle class="blink" cx="320" cy="36" r="3" fill="' + C.red + '"/>'
+    }
+  };
+
+  var order = ['A','B','C','D'];
+  var stage = document.getElementById('hud-stage');
+
+  function build(k){
+    return '<svg viewBox="0 0 640 640" role="img" aria-label="' + V[k].label + ' HUD">'
+      + '<use href="#eyeCore"/>'
+      + '<g clip-path="url(#clipIris)">'
+      + '  <circle cx="320" cy="320" r="146" fill="url(#blueWash)" style="mix-blend-mode:screen"/>'
+      + '  <circle cx="320" cy="320" r="100" fill="url(#blueInner)" style="mix-blend-mode:screen"/>'
+      + '</g>'
+      + irisBase()
+      + V[k].inner
+      + V[k].outer
+      + '</svg>';
+  }
+
+  function shuffle(a){
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  var KEY = 'apolytos-hud-queue', POS = 'apolytos-hud-pos';
+  function nextVariant(){
+    var q = null, i = 0;
+    try {
+      q = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+      i = parseInt(sessionStorage.getItem(POS) || '0', 10) || 0;
+    } catch(e){}
+    if (!q || !q.length) { q = order.slice(); shuffle(q); i = 0; }
+    if (i >= q.length) { shuffle(q); i = 0; }
+    try {
+      sessionStorage.setItem(KEY, JSON.stringify(q));
+      sessionStorage.setItem(POS, String(i + 1));
+    } catch(e){}
+    return q[i];
+  }
+
+  var h = (location.hash || '').replace('#','').toUpperCase();
+  var k = V[h] ? h : nextVariant();
+  stage.innerHTML = build(k);
+})();
+</script>
+
+</body>
+</html>
