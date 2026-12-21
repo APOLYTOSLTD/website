@@ -408,3 +408,52 @@
         + '<circle class="blink" cx="320" cy="36" r="3" fill="' + C.red + '"/>'
     }
   };
+
+  var order = ['A','B','C','D'];
+  var stage = document.getElementById('hud-stage');
+
+  function build(k){
+    return '<svg viewBox="0 0 640 640" role="img" aria-label="' + V[k].label + ' HUD">'
+      + '<use href="#eyeCore"/>'
+      + '<g clip-path="url(#clipIris)">'
+      + '  <circle cx="320" cy="320" r="146" fill="url(#blueWash)" style="mix-blend-mode:screen"/>'
+      + '  <circle cx="320" cy="320" r="100" fill="url(#blueInner)" style="mix-blend-mode:screen"/>'
+      + '</g>'
+      + irisBase()
+      + V[k].inner
+      + V[k].outer
+      + '</svg>';
+  }
+
+  function shuffle(a){
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  var KEY = 'apolytos-hud-queue', POS = 'apolytos-hud-pos';
+  function nextVariant(){
+    var q = null, i = 0;
+    try {
+      q = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+      i = parseInt(sessionStorage.getItem(POS) || '0', 10) || 0;
+    } catch(e){}
+    if (!q || !q.length) { q = order.slice(); shuffle(q); i = 0; }
+    if (i >= q.length) { shuffle(q); i = 0; }
+    try {
+      sessionStorage.setItem(KEY, JSON.stringify(q));
+      sessionStorage.setItem(POS, String(i + 1));
+    } catch(e){}
+    return q[i];
+  }
+
+  var h = (location.hash || '').replace('#','').toUpperCase();
+  var k = V[h] ? h : nextVariant();
+  stage.innerHTML = build(k);
+})();
+</script>
+
+</body>
+</html>
