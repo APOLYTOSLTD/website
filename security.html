@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security — APOLYTOS LTD</title>
 <link rel="canonical" href="https://apolytos.ltd/security">
-<meta name="theme-color" content="#07080b">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1c1949" media="(prefers-color-scheme:dark)">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="APOLYTOS LTD">
@@ -15,26 +16,22 @@
 <meta property="og:image" content="https://apolytos.ltd/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="APOLYTOS LTD. Software and hardware, designed in-house.">
+<meta property="og:image:alt" content="APOLYTOS LTD logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="How APOLYTOS LTD approaches security, and how to report a security concern.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%2307080b'/%3E%3Cg fill='none' stroke='%238f9aff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' transform='translate(0 2)'%3E%3Ccircle cx='60' cy='58' r='46' stroke-width='3.5'/%3E%3Cpath d='M42 80 A28 28 0 1 1 78 80'/%3E%3Cpath d='M42 80 H31 M78 80 H89'/%3E%3Cpath d='M60 32.5 L42 80 M60 32.5 L78 80'/%3E%3Cpath d='M60 50 L68 58 L60 66 L52 58 Z' fill='%238f9aff' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%231c1949'/%3E%3Cg fill='none' stroke='%238f9aff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' transform='translate(0 2)'%3E%3Ccircle cx='60' cy='58' r='46' stroke-width='3.5'/%3E%3Cpath d='M42 80 A28 28 0 1 1 78 80'/%3E%3Cpath d='M42 80 H31 M78 80 H89'/%3E%3Cpath d='M60 32.5 L42 80 M60 32.5 L78 80'/%3E%3Cpath d='M60 50 L68 58 L60 66 L52 58 Z' fill='%238f9aff' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
     color-scheme:light dark;
-    --bg:#ffffff; --surface:#f4f6fb; --ink:#0b0d12; --ink2:#2a3242; --line:#dde2ec;
-    --accent:#3d49c9; --accent-text:#2a35b8; --btn:#3541b5; --btn-ink:#ffffff;
+    --bg:#ffffff; --surface:#f5f1ff; --ink:#1f1147; --ink2:#3d2f6b; --line:#ddd3f7;
+    --accent:#6d3fd8; --accent-text:#5427b8; --btn:#5427b8; --btn-hover:#45209a; --btn-edge:#5427b8; --btn-ink:#ffffff; --glow:rgba(140,96,255,.14);
     --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   }
-  .dark{
-    --bg:#07080b; --surface:#0d1017; --ink:#f3f5f9; --ink2:#c6cddb; --line:#222a3a;
-    --accent:#6f7dff; --accent-text:#b1b8ff; --glow:rgba(111,125,255,.20);
-  }
   @media (prefers-color-scheme:dark){
     :root{
-      --bg:#07080b; --surface:#0d1017; --ink:#f3f5f9; --ink2:#c6cddb; --line:#222a3a;
-      --accent:#6f7dff; --accent-text:#b1b8ff;
+      --bg:#1c1949; --surface:#252158; --ink:#ffffff; --ink2:#e2dfff; --line:#454083;
+      --accent:#9a94ff; --accent-text:#cbc7ff; --btn:#4b3cc8; --btn-hover:#4133b0; --btn-edge:#8f87f5; --btn-ink:#ffffff; --glow:rgba(139,124,255,.22);
     }
   }
   *{box-sizing:border-box}
@@ -51,7 +48,7 @@
   .skip{position:absolute;left:-9999px;top:0;background:#fff;color:#07080b;padding:10px 14px;z-index:20}
   .skip:focus{left:0}
 
-  .top{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:#07080b}
+  .top{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:var(--bg)}
   .top-in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
   .brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink)}
   .brand svg{display:block;flex:none}
@@ -65,7 +62,7 @@
 
   .hero{position:relative;overflow:hidden;padding:120px 0 104px}
   .hero::before{content:"";position:absolute;inset:-40% -10% auto -10%;height:130%;pointer-events:none;
-    background:radial-gradient(40% 36% at 18% 22%, rgba(111,125,255,.22), transparent 70%)}
+    background:radial-gradient(40% 36% at 18% 22%, var(--glow), transparent 70%)}
   .hero .wrap{position:relative;z-index:2}
   .hero.sub{padding:88px 0 72px}
   .hero .label{display:block;margin-bottom:28px}
@@ -77,8 +74,8 @@
   .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:8px;text-decoration:none;
     font-weight:600;font-size:15.5px;border:1px solid var(--line);color:var(--ink);transition:border-color .2s,background .2s}
   .btn:hover{border-color:var(--accent-text)}
-  .btn.primary{background:#3541b5;border-color:#3541b5;color:#fff}
-  .btn.primary:hover{background:#2d38a3;border-color:#2d38a3}
+  .btn.primary{background:var(--btn);border-color:var(--btn-edge);color:var(--btn-ink)}
+  .btn.primary:hover{background:var(--btn-hover);border-color:var(--btn-edge)}
   .btn span{transition:transform .2s}
   .btn:hover span{transform:translateX(3px)}
 
@@ -130,9 +127,10 @@
   .rows.kv .v small{display:block;font-size:15px;color:var(--ink2);margin-top:4px}
   .body p.aside{border-left:2px solid var(--accent);padding:2px 0 2px 18px;margin:28px 0 0;color:var(--ink)}
 
+  .cta.dark,footer.dark{background:var(--surface)}
   .cta{padding:96px 0;border-top:1px solid var(--line);position:relative;overflow:hidden}
   .cta::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;pointer-events:none;
-    background:radial-gradient(38% 40% at 78% 70%, rgba(111,125,255,.20), transparent 70%)}
+    background:radial-gradient(38% 40% at 78% 70%, var(--glow), transparent 70%)}
   .cta .wrap{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
   .cta h2{max-width:14em}
   .cta p{color:var(--ink2);margin:16px 0 0;max-width:30em}

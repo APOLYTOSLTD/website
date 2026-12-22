@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>APOLYTOS LTD — Software and hardware, designed in-house</title>
 <link rel="canonical" href="https://apolytos.ltd/">
-<meta name="theme-color" content="#07080b">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1c1949" media="(prefers-color-scheme:dark)">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="APOLYTOS LTD">
@@ -15,32 +16,22 @@
 <meta property="og:image" content="https://apolytos.ltd/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="APOLYTOS LTD. Software and hardware, designed in-house.">
+<meta property="og:image:alt" content="APOLYTOS LTD logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="APOLYTOS LTD is a Scottish technology company. We build our own software and design our own hardware, in-house.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%2307080b'/%3E%3Cg fill='none' stroke='%238f9aff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' transform='translate(0 2)'%3E%3Ccircle cx='60' cy='58' r='46' stroke-width='3.5'/%3E%3Cpath d='M42 80 A28 28 0 1 1 78 80'/%3E%3Cpath d='M42 80 H31 M78 80 H89'/%3E%3Cpath d='M60 32.5 L42 80 M60 32.5 L78 80'/%3E%3Cpath d='M60 50 L68 58 L60 66 L52 58 Z' fill='%238f9aff' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
-<script>
-(function(){
-  var h = new Date().getHours();
-  document.documentElement.dataset.mode = (h >= 21 || h < 6) ? 'night' : 'day';
-})();
-</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%231c1949'/%3E%3Cg fill='none' stroke='%238f9aff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' transform='translate(0 2)'%3E%3Ccircle cx='60' cy='58' r='46' stroke-width='3.5'/%3E%3Cpath d='M42 80 A28 28 0 1 1 78 80'/%3E%3Cpath d='M42 80 H31 M78 80 H89'/%3E%3Cpath d='M60 32.5 L42 80 M60 32.5 L78 80'/%3E%3Cpath d='M60 50 L68 58 L60 66 L52 58 Z' fill='%238f9aff' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root{
     color-scheme:light dark;
-    --bg:#ffffff; --surface:#f4f6fb; --ink:#0b0d12; --ink2:#2a3242; --line:#dde2ec;
-    --accent:#3d49c9; --accent-text:#2a35b8; --btn:#3541b5; --btn-ink:#ffffff;
+    --bg:#ffffff; --surface:#f5f1ff; --ink:#1f1147; --ink2:#3d2f6b; --line:#ddd3f7;
+    --accent:#6d3fd8; --accent-text:#5427b8; --btn:#5427b8; --btn-hover:#45209a; --btn-edge:#5427b8; --btn-ink:#ffffff; --glow:rgba(140,96,255,.14);
     --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   }
-  .dark{
-    --bg:#07080b; --surface:#0d1017; --ink:#f3f5f9; --ink2:#c6cddb; --line:#222a3a;
-    --accent:#6f7dff; --accent-text:#b1b8ff; --glow:rgba(111,125,255,.20);
-  }
   @media (prefers-color-scheme:dark){
     :root{
-      --bg:#07080b; --surface:#0d1017; --ink:#f3f5f9; --ink2:#c6cddb; --line:#222a3a;
-      --accent:#6f7dff; --accent-text:#b1b8ff;
+      --bg:#1c1949; --surface:#252158; --ink:#ffffff; --ink2:#e2dfff; --line:#454083;
+      --accent:#9a94ff; --accent-text:#cbc7ff; --btn:#4b3cc8; --btn-hover:#4133b0; --btn-edge:#8f87f5; --btn-ink:#ffffff; --glow:rgba(139,124,255,.22);
     }
   }
   *{box-sizing:border-box}
@@ -57,7 +48,7 @@
   .skip{position:absolute;left:-9999px;top:0;background:#fff;color:#07080b;padding:10px 14px;z-index:20}
   .skip:focus{left:0}
 
-  .top{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:#07080b}
+  .top{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:var(--bg)}
   .top-in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
   .brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink)}
   .brand svg{display:block;flex:none}
@@ -71,7 +62,7 @@
 
   .hero{position:relative;overflow:hidden;padding:120px 0 104px}
   .hero::before{content:"";position:absolute;inset:-40% -10% auto -10%;height:130%;pointer-events:none;
-    background:radial-gradient(40% 36% at 18% 22%, rgba(111,125,255,.22), transparent 70%)}
+    background:radial-gradient(40% 36% at 18% 22%, var(--glow), transparent 70%)}
   .hero .wrap{position:relative;z-index:2}
   .hero.sub{padding:88px 0 72px}
   .hero .label{display:block;margin-bottom:28px}
@@ -83,8 +74,8 @@
   .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:8px;text-decoration:none;
     font-weight:600;font-size:15.5px;border:1px solid var(--line);color:var(--ink);transition:border-color .2s,background .2s}
   .btn:hover{border-color:var(--accent-text)}
-  .btn.primary{background:#3541b5;border-color:#3541b5;color:#fff}
-  .btn.primary:hover{background:#2d38a3;border-color:#2d38a3}
+  .btn.primary{background:var(--btn);border-color:var(--btn-edge);color:var(--btn-ink)}
+  .btn.primary:hover{background:var(--btn-hover);border-color:var(--btn-edge)}
   .btn span{transition:transform .2s}
   .btn:hover span{transform:translateX(3px)}
 
@@ -136,9 +127,10 @@
   .rows.kv .v small{display:block;font-size:15px;color:var(--ink2);margin-top:4px}
   .body p.aside{border-left:2px solid var(--accent);padding:2px 0 2px 18px;margin:28px 0 0;color:var(--ink)}
 
+  .cta.dark,footer.dark{background:var(--surface)}
   .cta{padding:96px 0;border-top:1px solid var(--line);position:relative;overflow:hidden}
   .cta::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;pointer-events:none;
-    background:radial-gradient(38% 40% at 78% 70%, rgba(111,125,255,.20), transparent 70%)}
+    background:radial-gradient(38% 40% at 78% 70%, var(--glow), transparent 70%)}
   .cta .wrap{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
   .cta h2{max-width:14em}
   .cta p{color:var(--ink2);margin:16px 0 0;max-width:30em}
@@ -189,134 +181,27 @@
     .rows.kv li{grid-template-columns:1fr;gap:4px}
     .legal-line{flex-direction:column;gap:6px}
   }
-  :root{
-    --deco-cyan:#28e8ff; --deco-amber:#ffb454; --deco-red:#ff5470; --deco-green:#6dffa8; --deco-ice:#8ff6ff;
-    --deco-soft:#2bd6f5; --deco-pass:#d6fbff;
-    --deco-wa:#2f74ff; --deco-wb:#3a86ff; --deco-wc:#2a63ff; --deco-wd:#1b3cff; --deco-wl:#7fd0ff;
-  }
-[data-mode="day"]{
-    --deco-cyan:#28e8ff; --deco-amber:#ffb454; --deco-red:#ff5470; --deco-green:#6dffa8; --deco-ice:#8ff6ff;
-  }
-  [data-mode="night"]{
-    --deco-cyan:#00ff41; --deco-amber:#a4ff5c; --deco-red:#ccff00; --deco-green:#39ff6a; --deco-ice:#b9ffd4;
-    --deco-soft:#00ff41; --deco-pass:#d9ffe6;
-    --deco-wa:#00b32c; --deco-wb:#00d636; --deco-wc:#00a028; --deco-wd:#007a1e; --deco-wl:#7dffa0;
-  }
-  
-  .hc-cyan{stop-color:var(--deco-cyan)} .hc-ice{stop-color:var(--deco-ice)} .hc-soft{stop-color:var(--deco-soft)}
-  .hc-pass{stop-color:var(--deco-pass)} .hc-wa{stop-color:var(--deco-wa)} .hc-wb{stop-color:var(--deco-wb)}
-  .hc-wc{stop-color:var(--deco-wc)} .hc-wd{stop-color:var(--deco-wd)} .hc-wl{stop-color:var(--deco-wl)}
-  @media (prefers-reduced-motion:no-preference){
-    stop{transition:stop-color .6s ease}
-    .hero-mark{transition:opacity 1.2s ease}
-  }
-  
-  .hero-mark{
-    position:absolute;top:-24px;right:-60px;z-index:0;pointer-events:none;
-    width:min(34vw,333px);height:auto;
-    transform:rotate(-14deg) perspective(900px) rotateY(-10deg);
-    transform-origin:center;
-    mix-blend-mode:screen;opacity:.88;
-    filter:saturate(1.06) contrast(1.02);
-    mask-image:radial-gradient(closest-side, #000 76%, transparent 100%);
-    -webkit-mask-image:radial-gradient(closest-side, #000 76%, transparent 100%);
-  }
-  .hero-mark svg{display:block;width:100%;height:auto}
 
-  .rot-slow{animation:rot 35s linear infinite}
-  .rot-med{animation:rot 21s linear infinite}
-  .rot-fast{animation:rot 8s linear infinite}
-  .rot-rev{animation:rot 27.5s linear infinite reverse}
-  @keyframes rot{to{transform:rotate(360deg)}}
-  .rot-slow,.rot-med,.rot-fast,.rot-rev,.pass,.pulse{
-    transform-box:view-box;transform-origin:320px 320px;
+  .hero-picture img{display:block;height:auto}
+  @media (min-width:1100px){
+    .hero:has(.hero-picture img) h1{font-size:62px;max-width:9.2em}
+    .hero:has(.hero-picture img) .lede{max-width:25em}
+    .hero:has(.hero-picture img) .hero-picture{position:absolute;z-index:1;top:50%;right:0;transform:translateY(-50%)}
+    .hero:has(.hero-picture img) .hero-picture img{width:min(52vw,800px)}
+    .hero.sub:has(.hero-picture img){min-height:430px}
+    .hero.sub:has(.hero-picture img) h1{font-size:54px;max-width:11.5em}
+    .hero.sub:has(.hero-picture img) .hero-picture{right:max(0px,calc(50vw - 640px))}
+    .hero.sub:has(.hero-picture img) .hero-picture img{width:min(36vw,500px)}
   }
-  .pass{animation:pass 5.5s cubic-bezier(.45,0,.55,1) infinite}
-  @keyframes pass{
-    0%{transform:translateY(48px);opacity:0}
-    8%{opacity:1}
-    92%{opacity:1}
-    100%{transform:translateY(580px);opacity:0}
+  @media (max-width:1099px){
+    .hero:has(.hero-picture img){padding-top:12px}
+    .hero:has(.hero-picture img) .hero-picture img{width:min(100vw,700px);margin:0 auto 12px}
+    .hero.sub:has(.hero-picture img) .hero-picture img{width:min(62vw,340px);margin-bottom:4px}
   }
-  .pulse{animation:pulse 3.4s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:.25}50%{opacity:.85}}
-  .blink{animation:blink 2.2s steps(2,end) infinite}
-  @keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
-
-  @media (prefers-reduced-motion:reduce){
-    .rot-slow,.rot-med,.rot-fast,.rot-rev,.pass,.pulse,.blink{animation:none}
-    .pass{transform:translateY(300px);opacity:.5}
-  }
-
-  .hero-mark{top:-10px;right:-40px;width:min(36vw,400px);opacity:.9}
-  @media (max-width:1320px){ .hero-mark{ width:min(22vw,240px); top:-70px; right:-70px; } }
-  @media (max-width:700px){ .hero-mark{ width:150px; top:-62px; right:-62px; } }
-  @media (max-width:440px){ .hero-mark{ width:min(52vw,250px); top:-36px; right:-78px; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute">
-  <defs>
-    <radialGradient id="softG" cx="50%" cy="50%" r="52%">
-      <stop class="hc-soft" offset="0%" stop-opacity=".20"/>
-      <stop class="hc-soft" offset="55%" stop-opacity=".06"/>
-      <stop class="hc-soft" offset="100%" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="ringG2" cx="50%" cy="48%" r="50%">
-      <stop offset="0%" stop-color="#0b1118"/>
-      <stop offset="22%" stop-color="#0d141c"/>
-      <stop offset="26%" stop-color="#cfe6ef"/>
-      <stop offset="34%" stop-color="#7f9aa8"/>
-      <stop offset="52%" stop-color="#4a6472"/>
-      <stop offset="76%" stop-color="#22323d"/>
-      <stop offset="100%" stop-color="#0a1015"/>
-    </radialGradient>
-    <radialGradient id="washA" cx="50%" cy="48%" r="50%">
-      <stop class="hc-wa" offset="18%" stop-opacity=".18"/>
-      <stop class="hc-wb" offset="44%" stop-opacity=".72"/>
-      <stop class="hc-wc" offset="72%" stop-opacity=".58"/>
-      <stop class="hc-wd" offset="92%" stop-opacity=".22"/>
-      <stop class="hc-wd" offset="100%" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="washB" cx="50%" cy="48%" r="50%">
-      <stop class="hc-wl" offset="0%" stop-opacity="0"/>
-      <stop class="hc-wl" offset="55%" stop-opacity=".22"/>
-      <stop class="hc-wb" offset="80%" stop-opacity=".30"/>
-      <stop class="hc-wb" offset="100%" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="glow2" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="2.4" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <linearGradient id="arcG" x1="0" y1="0" x2="1" y2="1">
-      <stop class="hc-cyan" offset="0%" stop-opacity="0"/>
-      <stop class="hc-cyan" offset="70%" stop-opacity=".22"/>
-      <stop class="hc-ice" offset="100%" stop-opacity=".55"/>
-    </linearGradient>
-    <linearGradient id="passG" x1="0" y1="0" x2="0" y2="1">
-      <stop class="hc-ice" offset="0%" stop-opacity="0"/>
-      <stop class="hc-pass" offset="50%" stop-opacity=".55"/>
-      <stop class="hc-ice" offset="100%" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="clipD"><circle cx="320" cy="320" r="286"/></clipPath>
-    <clipPath id="clipRing"><circle cx="320" cy="320" r="140"/></clipPath>
-  </defs>
-
-  <symbol id="markCore" viewBox="0 0 640 640">
-    <circle cx="320" cy="320" r="300" fill="url(#softG)"/>
-    <circle cx="320" cy="320" r="140" fill="url(#ringG2)"/>
-    <g opacity=".5" stroke="#9fc4d2" stroke-width=".9" fill="none">
-      <circle cx="320" cy="320" r="124"/>
-      <circle cx="320" cy="320" r="108"/>
-      <circle cx="320" cy="320" r="94"/>
-      <circle cx="320" cy="320" r="80"/>
-    </g>
-    <circle cx="320" cy="320" r="56" fill="#05080b"/>
-    <ellipse cx="286" cy="276" rx="22" ry="13" fill="#fff" opacity=".45"
-             transform="rotate(-28 286 276)"/>
-  </symbol>
-</svg>
 
 <div class="top dark">
   <div class="wrap top-in">
@@ -346,7 +231,7 @@
 
 <main id="main">
 <header class="hero dark">
-  <div class="hero-mark" aria-hidden="true"><div id="mark-stage"></div></div>
+  <div class="hero-picture" aria-hidden="true"></div>
   <div class="wrap">
     <span class="label">Glasgow · Since 2025</span>
     <h1>Software and hardware, <em>designed in-house</em>.</h1>
@@ -424,148 +309,5 @@
     <div class="legal-line"><span>&copy; 2026 APOLYTOS LTD. Registered in Scotland. Company number SC864397.</span><span>Registered office: Suite 2/3, 48 West George Street, Glasgow, G2 1BP, Scotland.</span></div>
   </div>
 </footer>
-<script>
-(function(){
-  var root = document.documentElement;
-  var C = {};
-  function readColours(){
-    var cs = getComputedStyle(root);
-    ['cyan','amber','red','green','ice'].forEach(function(n){
-      C[n] = cs.getPropertyValue('--deco-' + n).trim();
-    });
-  }
-  readColours();
-
-  var ticks = (function(){
-    var s = '';
-    for (var i = 0; i < 24; i++){
-      s += '<line x1="320" y1="236" x2="320" y2="256" opacity="' + (i % 2 ? '.35' : '.7')
-         + '" transform="rotate(' + (i * 15) + ' 320 320)"/>';
-    }
-    return s;
-  })();
-
-  function ringBase(){
-    return ''
-      + '<g clip-path="url(#clipRing)" fill="none" stroke="' + C.cyan + '">'
-      + '  <circle cx="320" cy="320" r="138" stroke-opacity=".55" stroke-width="1.2"/>'
-      + '  <circle cx="320" cy="320" r="130" stroke-opacity=".42" stroke-width="5" pathLength="360" stroke-dasharray=".5 2.9"/>'
-      + '  <circle cx="320" cy="320" r="116" stroke-opacity=".30" stroke-width="1"/>'
-      + '  <circle cx="320" cy="320" r="102" stroke-opacity=".40" stroke-width="3" pathLength="360" stroke-dasharray=".5 5.6"/>'
-      + '  <circle cx="320" cy="320" r="88" stroke-opacity=".22" stroke-width="1"/>'
-      + '</g>'
-      + '<g opacity=".75" stroke="' + C.cyan + '" stroke-opacity=".45" stroke-width="1" fill="none">'
-      + ticks + '</g>'
-      + '<circle cx="320" cy="320" r="60" fill="none" stroke="' + C.cyan + '" stroke-opacity=".55" stroke-width="1.6" filter="url(#glow2)"/>';
-  }
-
-  var V = {
-    A: {
-      inner: ''
-        + '<g class="rot-rev" fill="none" filter="url(#glow2)">'
-        + '  <circle cx="320" cy="320" r="116" stroke="' + C.amber + '" stroke-opacity=".72" stroke-width="2.4" pathLength="360" stroke-dasharray="56 304" stroke-linecap="round"/>'
-        + '  <circle cx="320" cy="320" r="88" stroke="' + C.cyan + '" stroke-opacity=".55" stroke-width="1.4" pathLength="360" stroke-dasharray="18 42"/>'
-        + '</g>'
-        + '<g class="rot-slow" fill="none">'
-        + '  <circle cx="320" cy="320" r="102" stroke="' + C.cyan + '" stroke-opacity=".75" stroke-width="2" pathLength="360" stroke-dasharray="90 270" stroke-linecap="round"/>'
-        + '</g>'
-        + '<g fill="' + C.ice + '" fill-opacity=".9">'
-        + '  <circle cx="320" cy="184" r="2.4"/><circle cx="320" cy="456" r="2.4"/>'
-        + '  <circle cx="184" cy="320" r="2.4"/><circle cx="456" cy="320" r="2.4"/>'
-        + '</g>',
-      outer: ''
-        + '<g class="rot-slow" fill="none" filter="url(#glow2)">'
-        + '  <circle cx="320" cy="320" r="262" stroke="' + C.cyan + '" stroke-opacity=".65" stroke-width="2.2" pathLength="360" stroke-dasharray="46 314" stroke-linecap="round"/>'
-        + '  <circle cx="320" cy="320" r="286" stroke="' + C.cyan + '" stroke-opacity=".16" stroke-width="1.2"/>'
-        + '</g>'
-        + '<g fill="' + C.red + '" fill-opacity=".9"><circle cx="320" cy="34" r="3"/><circle cx="320" cy="606" r="3"/><circle cx="34" cy="320" r="3"/><circle cx="606" cy="320" r="3"/></g>'
-    },
-    B: {
-      inner: ''
-        + '<g class="rot-slow" fill="none">'
-        + '  <circle cx="320" cy="320" r="122" stroke="' + C.cyan + '" stroke-opacity=".38" stroke-width="9" pathLength="360" stroke-dasharray=".5 2.7"/>'
-        + '  <circle cx="320" cy="320" r="104" stroke="' + C.amber + '" stroke-opacity=".55" stroke-width="4" pathLength="360" stroke-dasharray=".4 11.6"/>'
-        + '</g>'
-        + '<g class="rot-rev" fill="none" filter="url(#glow2)">'
-        + '  <circle cx="320" cy="320" r="90" stroke="' + C.cyan + '" stroke-opacity=".6" stroke-width="1.8" pathLength="360" stroke-dasharray="52 308" stroke-linecap="round"/>'
-        + '</g>'
-        + '<circle cx="320" cy="320" r="70" fill="none" stroke="' + C.green + '" stroke-opacity=".45" stroke-width="1.4" pathLength="360" stroke-dasharray="16 344" stroke-linecap="round" class="rot-med"/>'
-        + '<circle class="blink" cx="320" cy="190" r="2.8" fill="' + C.red + '"/>',
-      outer: ''
-        + '<g class="rot-slow" fill="none">'
-        + '  <circle cx="320" cy="320" r="266" stroke="' + C.amber + '" stroke-opacity=".42" stroke-width="4" pathLength="360" stroke-dasharray=".4 14.6"/>'
-        + '</g>'
-        + '<g class="rot-rev" fill="none" filter="url(#glow2)">'
-        + '  <circle cx="320" cy="320" r="284" stroke="' + C.cyan + '" stroke-opacity=".20" stroke-width="1.2"/>'
-        + '  <circle cx="320" cy="320" r="240" stroke="' + C.cyan + '" stroke-opacity=".5" stroke-width="2" pathLength="360" stroke-dasharray="54 306" stroke-linecap="round"/>'
-        + '</g>'
-    },
-    C: {
-      inner: ''
-        + '<g class="rot-med" fill="none" filter="url(#glow2)">'
-        + '  <circle cx="320" cy="320" r="128" stroke="' + C.cyan + '" stroke-opacity=".7" stroke-width="2.6" pathLength="360" stroke-dasharray="26 64" stroke-linecap="round"/>'
-        + '</g>'
-        + '<g class="rot-rev" fill="none" filter="url(#glow2)">'
-        + '  <circle cx="320" cy="320" r="108" stroke="' + C.amber + '" stroke-opacity=".5" stroke-width="1.6" pathLength="360" stroke-dasharray="12 78"/>'
-        + '</g>'
-        + '<g stroke="' + C.cyan + '" stroke-opacity=".55" stroke-width="1.4" filter="url(#glow2)">'
-        + '  <line x1="320" y1="180" x2="320" y2="238"/><line x1="320" y1="402" x2="320" y2="460"/>'
-        + '  <line x1="180" y1="320" x2="238" y2="320"/><line x1="402" y1="320" x2="460" y2="320"/>'
-        + '</g>'
-        + '<g class="pulse" fill="none" stroke="' + C.green + '" stroke-width="1.6"><circle cx="320" cy="320" r="74"/></g>'
-        + '<g fill="' + C.red + '" fill-opacity=".92">'
-        + '  <circle cx="320" cy="186" r="2.8"/><circle cx="320" cy="454" r="2.8"/>'
-        + '  <circle cx="186" cy="320" r="2.8"/><circle cx="454" cy="320" r="2.8"/>'
-        + '</g>'
-        + '<g class="rot-fast"><circle cx="320" cy="320" r="138" fill="none" stroke="' + C.amber + '" stroke-opacity=".55" stroke-width="2.4" pathLength="360" stroke-dasharray="1.6 358" stroke-linecap="round" transform="rotate(-40 320 320)"/></g>',
-      outer: ''
-        + '<g class="rot-med" fill="none" filter="url(#glow2)">'
-        + '  <circle cx="320" cy="320" r="268" stroke="' + C.cyan + '" stroke-opacity=".55" stroke-width="2.6" pathLength="360" stroke-dasharray="32 58" stroke-linecap="round"/>'
-        + '</g>'
-        + '<g class="rot-fast"><circle cx="320" cy="320" r="290" fill="none" stroke="' + C.amber + '" stroke-opacity=".7" stroke-width="3" pathLength="360" stroke-dasharray="2 358" stroke-linecap="round" transform="rotate(-30 320 320)"/></g>'
-    },
-    D: {
-      inner: ''
-        + '<g class="rot-slow" fill="none">'
-        + '  <circle cx="320" cy="320" r="120" stroke="' + C.green + '" stroke-opacity=".38" stroke-width="2"/>'
-        + '  <circle cx="320" cy="320" r="120" stroke="' + C.green + '" stroke-opacity=".65" stroke-width="6" pathLength="360" stroke-dasharray=".4 5.6"/>'
-        + '</g>'
-        + '<g class="rot-rev" fill="none" filter="url(#glow2)">'
-        + '  <circle cx="320" cy="320" r="98" stroke="' + C.cyan + '" stroke-opacity=".55" stroke-width="1.8" pathLength="360" stroke-dasharray="48 312" stroke-linecap="round"/>'
-        + '</g>'
-        + '<circle cx="320" cy="320" r="76" fill="none" stroke="' + C.amber + '" stroke-opacity=".45" stroke-width="1.6" class="pulse"/>',
-      outer: ''
-        + '<g class="rot-fast" filter="url(#glow2)">'
-        + '  <circle cx="320" cy="320" r="252" fill="none" stroke="url(#arcG)" stroke-width="30" pathLength="360" stroke-dasharray="72 288"/>'
-        + '</g>'
-        + '<g class="rot-rev" fill="none" filter="url(#glow2)">'
-        + '  <circle cx="320" cy="320" r="284" stroke="' + C.cyan + '" stroke-opacity=".18" stroke-width="1.2"/>'
-        + '  <circle cx="320" cy="320" r="224" stroke="' + C.cyan + '" stroke-opacity=".5" stroke-width="2" pathLength="360" stroke-dasharray="58 302" stroke-linecap="round"/>'
-        + '</g>'
-        + '<g clip-path="url(#clipD)"><g class="pass"><rect x="20" y="0" width="600" height="4" fill="url(#passG)"/></g></g>'
-        + '<circle class="blink" cx="320" cy="36" r="3" fill="' + C.red + '"/>'
-    }
-  };
-
-  var order = ['A','B','C','D'];
-  var stage = document.getElementById('mark-stage');
-
-  function build(k){
-    return '<svg viewBox="0 0 640 640" aria-hidden="true" focusable="false">'
-      + '<use href="#markCore"/>'
-      + '<g clip-path="url(#clipRing)">'
-      + '  <circle cx="320" cy="320" r="146" fill="url(#washA)" style="mix-blend-mode:screen"/>'
-      + '  <circle cx="320" cy="320" r="100" fill="url(#washB)" style="mix-blend-mode:screen"/>'
-      + '</g>'
-      + ringBase()
-      + V[k].inner
-      + V[k].outer
-      + '</svg>';
-  }
-
-  var k = order[Math.floor(Math.random() * order.length)];
-  stage.innerHTML = build(k);
-})();
-</script>
 </body>
 </html>
