@@ -51,7 +51,8 @@
   .top{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:var(--bg)}
   .top-in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
   .brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink)}
-  .brand svg{display:block;flex:none}
+  .brand svg{display:block;flex:none;color:var(--accent)}
+  @media (prefers-color-scheme:dark){.brand svg{color:#fff}}
   .brand b{font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:.26em}
   .menu{display:flex;align-items:center;gap:30px;font-size:15px}
   .menu a{color:var(--ink2);text-decoration:none;padding:8px 0}
@@ -248,7 +249,7 @@
 <div class="top dark">
   <div class="wrap top-in">
     <a class="brand" href="/" aria-label="APOLYTOS LTD home">
-      <svg width="40" height="40" viewBox="0 0 26.4 26.4" aria-hidden="true" style="color:var(--accent)">
+      <svg width="40" height="40" viewBox="0 0 26.4 26.4" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="5"
            stroke-linecap="round" stroke-linejoin="round"
            transform="scale(0.22)">
@@ -312,7 +313,7 @@
     <div class="foot">
       <div>
         <a class="brand" href="/" aria-label="APOLYTOS LTD home">
-          <svg width="40" height="40" viewBox="0 0 26.4 26.4" aria-hidden="true" style="color:var(--accent)">
+          <svg width="40" height="40" viewBox="0 0 26.4 26.4" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="5"
            stroke-linecap="round" stroke-linejoin="round"
            transform="scale(0.22)">
