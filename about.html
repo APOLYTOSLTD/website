@@ -210,6 +210,9 @@
     .hero:has(.hero-picture img) .hero-picture img{width:min(100vw,700px);margin:0 auto 12px}
     .hero.sub:has(.hero-picture img) .hero-picture img{width:min(62vw,340px);margin-bottom:4px}
   }
+  .quote{margin:44px 0 0;padding:2px 0 2px 22px;border-left:2px solid var(--accent)}
+  .quote blockquote{margin:0;font-size:clamp(20px,2.2vw,24px);line-height:1.45;letter-spacing:-.01em}
+  .quote figcaption{margin-top:10px;font-size:15px;color:var(--ink2)}
 </style>
 <script>{
   // Dark at all hours if the device is set to dark. Otherwise light from 07:00 to 19:00 and dark after, by the visitor's own clock. The switch in the top bar wins over both: the choice is kept in this browser tab only and is never sent. Without scripts, the device setting is used and the switch is hidden.
@@ -315,6 +318,7 @@
       <li><span class="n">02</span><div><h3>Care</h3><p>We put safety and privacy before speed.</p></div></li>
       <li><span class="n">03</span><div><h3>Candour</h3><p>We describe our work plainly and claim only what is true.</p></div></li>
     </ol>
+    <figure class="quote"><blockquote>“Any sufficiently advanced technology is indistinguishable from magic.”</blockquote><figcaption>Arthur C. Clarke</figcaption></figure>
   </div>
 </div></section>
 <section class="sec tint"><div class="wrap sec-grid">
