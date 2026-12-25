@@ -256,6 +256,10 @@
   .depts h3::after{content:"";display:block;width:56px;height:4px;margin:12px 0 10px;border-radius:2px;background:var(--accent)}
   .depts p{margin:0;font-size:15px;color:var(--ink2)}
   @media (max-width:479px){.depts{grid-template-columns:1fr;gap:28px}}
+  .quote{margin:0 0 32px;padding:2px 0 2px 18px;max-width:28em;border-left:2px solid var(--accent)}
+  .quote blockquote{margin:0;font-size:17px;line-height:1.45;text-wrap:pretty}
+  .quote figcaption{margin-top:6px;font-size:15px;color:var(--ink2)}
+  @media (max-width:700px){.hero{padding-top:calc(30px + 100vw*2/3)} .hero .label{margin-bottom:14px} .quote{margin-bottom:20px} .quote blockquote{font-size:16px;line-height:1.4} .quote figcaption{margin-top:2px}}
 </style>
 <script>{
   // Dark at all hours if the device is set to dark. Otherwise light from 07:00 to 19:00 and dark after, by the visitor's own clock. The switch in the top bar wins over both: the choice is kept in this browser tab only and is never sent. Without scripts, the device setting is used and the switch is hidden.
@@ -332,6 +336,7 @@
 <header class="hero dark">
   <div class="wrap">
     <span class="label">Glasgow · Since 2025</span>
+    <figure class="quote"><blockquote>“Any sufficiently advanced technology is indistinguishable from magic.”</blockquote><figcaption>Arthur C. Clarke</figcaption></figure>
     <h1>Software and hardware, <em>designed in-house</em>.</h1>
     <p class="lede">APOLYTOS LTD is a Scottish technology company. We build our own software and design our own hardware, with care at every step.</p>
     <div class="actions">
