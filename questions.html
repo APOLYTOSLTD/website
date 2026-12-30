@@ -161,7 +161,8 @@
     display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .legal-line p{margin:0;flex:0 0 100%}
   .legal-line > span{font-weight:700}
-  .legal-line > span:last-child{color:#c9b3ff}
+  .legal-line > span:last-child{color:var(--accent-text)}
+  @media (prefers-color-scheme:dark){.legal-line > span:last-child{color:#c9b3ff}}
 
   @media (max-width:900px){
     .sec-grid{grid-template-columns:1fr;gap:32px}
